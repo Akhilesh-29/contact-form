@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Messages</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        .card{
+            background: #fff;
+            margin:10px auto;
+            padding: 15px;
+            width:60%;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h2>Contact Messages</h2>
+    <div id="messages"></div>
+
+
+
+<script>
+
+   
+  fetch("/messages")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("messages");
+
+      if (data.length === 0) {
+        container.innerHTML = "<p>No messages found</p>";
+        return;
+      }
+
+      data.forEach(msg => {
+        container.innerHTML += `
+          <div class="card">
+            <h3>${msg.name}</h3>
+            <p><b>Email:</b> ${msg.email}</p>
+            <p>${msg.message}</p>
+            <small>${new Date(msg.createdAt).toLocaleString()}</small>
+          </div>
+        `;
+      });
+    })
+    .catch(err => {
+      console.error(err);
+    });
+
+</script>
+
+
+</body>
+</html>
